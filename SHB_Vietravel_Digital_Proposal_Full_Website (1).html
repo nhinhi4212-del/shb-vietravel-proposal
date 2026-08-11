@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>SHB × Vietravel — Comprehensive Financial Service Plan</title>
+<style>
+:root{
+  --blue:#0b5c8e;
+  --blue2:#2e7ea7;
+  --orange:#c98347;
+  --ink:#142734;
+  --muted:#647681;
+  --paper:#f5f7f8;
+  --warm:#f5efe8;
+  --line:rgba(20,39,52,.12);
+  --white:#fff;
+  --shadow:0 24px 70px rgba(13,51,76,.12);
+  --radius:32px;
+  --navH:78px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:#fff;color:var(--ink);
+  font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  overflow-x:hidden
+}
+body.page-lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+::selection{background:rgba(11,92,142,.16)}
+.shell{width:min(1280px,calc(100% - 56px));margin:0 auto}
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;height:var(--navH);
+  display:flex;align-items:center;
+  background:rgba(255,255,255,.88);backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(20,39,52,.07);
+  transition:.3s ease
+}
+.nav.scrolled{box-shadow:0 12px 35px rgba(20,39,52,.07)}
+.nav-inner{width:min(1280px,calc(100% - 56px));margin:0 auto;display:flex;align-items:center;gap:30px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:-.025em;white-space:nowrap}
+.brand .shb{color:var(--blue);font-size:21px}.brand .cross{opacity:.35}.brand .vt{font-size:17px}
+.navlinks{margin-left:auto;display:flex;align-items:center;gap:4px}
+.navlinks a,.navlinks button{
+  border:0;background:transparent;cursor:pointer;padding:10px 13px;border-radius:12px;
+  color:#5f727e;font-size:12px;font-weight:800
+}
+.navlinks a:hover,.navlinks button:hover{background:#eef4f7;color:var(--blue)}
+.navlinks a.active{color:var(--blue)}
+.nav-cta{
+  margin-left:6px!important;background:var(--blue)!important;color:#fff!important;
+  box-shadow:0 12px 30px rgba(11,92,142,.18)
+}
+.menu-btn{display:none;margin-left:auto;border:0;background:#eef4f7;width:42px;height:42px;border-radius:13px;font-size:18px;color:var(--blue)}
+
+.route{display:none;animation:pageIn .55s ease both}
+.route.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.hero{
+  min-height:100vh;position:relative;display:flex;align-items:flex-end;padding:calc(var(--navH) + 60px) 0 72px;overflow:hidden
+}
+.hero-media{position:absolute;inset:0;z-index:-3}
+.hero-media:after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(7,30,45,.77) 0%,rgba(7,30,45,.46) 44%,rgba(7,30,45,.10) 78%,rgba(7,30,45,.02) 100%),
+  linear-gradient(0deg,rgba(5,24,38,.35),transparent 48%)}
+.hero-media img{transform:scale(1.03);transition:transform .2s linear;filter:saturate(.72) contrast(.96)}
+.hero-content{max-width:790px;color:#fff}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.18em;font-weight:900;color:#c9e6f5;margin-bottom:18px}
+.hero h1{font-size:clamp(54px,7vw,94px);line-height:.95;letter-spacing:-.06em;margin:0 0 24px}
+.hero .lede{font-size:18px;line-height:1.72;color:rgba(255,255,255,.84);max-width:660px;margin:0}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  border:0;border-radius:999px;padding:14px 20px;font-weight:850;cursor:pointer;display:inline-flex;align-items:center;gap:9px;
+  transition:.25s ease
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-light{background:#fff;color:var(--blue)}
+.btn-glass{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px)}
+.hero-note{position:absolute;right:44px;bottom:44px;color:rgba(255,255,255,.72);font-size:11px;writing-mode:vertical-rl;letter-spacing:.14em;text-transform:uppercase}
+.scroll-cue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:28px;height:44px;border:1px solid rgba(255,255,255,.38);border-radius:18px}
+.scroll-cue:after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;background:#fff;border-radius:3px;transform:translateX(-50%);animation:scrollCue 1.8s infinite}
+@keyframes scrollCue{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,15px)}}
+
+.intro{padding:120px 0 110px;background:#fff}
+.grid2{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.17em;font-weight:900;color:var(--orange);margin-bottom:14px}
+h2{font-size:clamp(38px,4.7vw,64px);line-height:1.04;letter-spacing:-.048em;margin:0}
+.intro-copy{font-size:18px;line-height:1.8;color:#5f727d;max-width:650px}
+.intro-copy strong{color:var(--ink)}
+.mini-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:70px}
+.metric{background:#fff;padding:25px 22px}
+.metric b{display:block;font-size:33px;letter-spacing:-.05em}
+.metric span{font-size:11px;color:#7b8b95;font-weight:700}
+
+.chapter-wrap{background:#0d2636;color:#fff}
+.chapter{
+  min-height:86vh;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;
+  border-top:1px solid rgba(255,255,255,.10)
+}
+.chapter:nth-child(even){grid-template-columns:1fr 1fr}
+.chapter:nth-child(even) .chapter-copy{order:2}
+.chapter:nth-child(even) .chapter-image{order:1}
+.chapter-copy{padding:90px max(46px,calc((100vw - 1280px)/2 + 28px));display:flex;flex-direction:column;justify-content:center}
+.chapter-num{font-size:14px;font-weight:900;letter-spacing:.18em;color:#e7b888;margin-bottom:22px}
+.chapter h3{font-size:clamp(40px,5vw,70px);line-height:1.02;letter-spacing:-.052em;margin:0 0 18px}
+.chapter p{color:#bac9d1;line-height:1.75;font-size:16px;max-width:540px;margin:0 0 28px}
+.text-link{display:inline-flex;gap:12px;align-items:center;font-weight:850;color:#fff;width:max-content}
+.text-link .arr{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.25);transition:.25s}
+.text-link:hover .arr{background:#fff;color:var(--blue);transform:translateX(4px)}
+.chapter-image{position:relative;overflow:hidden;min-height:560px}
+.chapter-image img{filter:saturate(.72);transform:scale(1.06);transition:transform .8s ease}
+.chapter:hover .chapter-image img{transform:scale(1.02)}
+.chapter-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,38,54,.18),transparent 52%)}
+.chapter:nth-child(even) .chapter-image:after{background:linear-gradient(270deg,rgba(13,38,54,.18),transparent 52%)}
+
+.closing{
+  padding:120px 0;background:linear-gradient(135deg,#edf4f7,#f5efe8);position:relative;overflow:hidden
+}
+.closing:after{content:"";position:absolute;width:460px;height:460px;border-radius:50%;right:-120px;top:-200px;background:radial-gradient(circle,rgba(11,92,142,.15),rgba(11,92,142,0) 72%)}
+.closing h2{max-width:850px}
+.closing p{font-size:17px;line-height:1.7;color:#647681;max-width:720px}
+.footer{background:#102a3a;color:#d8e3e9;padding:45px 0}
+.footer-row{display:flex;justify-content:space-between;gap:30px;align-items:center}
+.footer small{color:#8fa5b1;line-height:1.5}
+
+.detail-hero{
+  min-height:72vh;padding:calc(var(--navH) + 64px) 0 66px;position:relative;display:flex;align-items:flex-end;color:#fff;overflow:hidden
+}
+.detail-hero .bg{position:absolute;inset:0;z-index:-2}
+.detail-hero .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,27,42,.76),rgba(6,27,42,.36) 62%,rgba(6,27,42,.08))}
+.detail-hero img{filter:saturate(.68)}
+.detail-hero .crumb{font-size:11px;text-transform:uppercase;letter-spacing:.16em;font-weight:850;color:#c9e6f5;margin-bottom:16px}
+.detail-hero h1{font-size:clamp(50px,6vw,82px);line-height:.98;letter-spacing:-.055em;margin:0 0 18px;max-width:920px}
+.detail-hero p{font-size:17px;line-height:1.7;color:rgba(255,255,255,.82);max-width:700px}
+
+.section{padding:108px 0}
+.section.gray{background:var(--paper)}
+.section.warm{background:#f5f0ea}
+.section-head{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:end;margin-bottom:45px}
+.section-head p{margin:0;color:#657884;font-size:16px;line-height:1.7;max-width:740px}
+
+.story-panels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.story-panel{padding:28px;border:1px solid var(--line);border-radius:26px;background:#fff;min-height:230px;position:relative;overflow:hidden}
+.story-panel .n{font-size:12px;font-weight:900;color:var(--orange);letter-spacing:.12em}
+.story-panel h4{font-size:22px;line-height:1.15;margin:40px 0 12px;letter-spacing:-.03em}
+.story-panel p{font-size:13px;color:#6c7e88;line-height:1.65;margin:0}
+
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:25px}
+.stat-card b{display:block;font-size:39px;letter-spacing:-.055em}.stat-card span{font-size:12px;font-weight:800}.stat-card p{font-size:11px;color:#81909a;line-height:1.55;margin:8px 0 0}
+
+.ecosystem{display:grid;grid-template-columns:.92fr 1.08fr;gap:28px;align-items:stretch}
+.eco-map{
+  border-radius:30px;background:#102d3f;color:#fff;min-height:580px;position:relative;overflow:hidden;padding:30px;
+  box-shadow:var(--shadow)
+}
+.eco-map:before,.eco-map:after{content:"";position:absolute;border:1px dashed rgba(255,255,255,.13);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.eco-map:before{width:420px;height:420px}.eco-map:after{width:280px;height:280px}
+.eco-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:180px;height:180px;border-radius:38px;background:#fff;color:var(--ink);display:grid;place-items:center;text-align:center;z-index:2;box-shadow:0 20px 60px rgba(0,0,0,.18)}
+.eco-center b{font-size:24px;letter-spacing:-.04em}.eco-center small{display:block;color:#6f808a;font-size:10px;margin-top:6px}
+.eco-node{position:absolute;z-index:3;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:10px 13px;font-size:11px;font-weight:800;backdrop-filter:blur(7px)}
+.e1{left:7%;top:14%}.e2{right:7%;top:17%}.e3{left:3%;top:46%}.e4{right:3%;top:46%}.e5{left:9%;bottom:14%}.e6{right:9%;bottom:13%}.e7{left:50%;top:7%;transform:translateX(-50%)}
+.eco-side{display:grid;gap:14px}
+.eco-card{border:1px solid var(--line);background:#fff;border-radius:24px;padding:22px}
+.eco-card b{font-size:16px}.eco-card p{font-size:12px;color:#71828c;line-height:1.6;margin:8px 0 0}
+
+.pain-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:28px;align-items:start}
+.sticky-visual{position:sticky;top:calc(var(--navH) + 28px);border-radius:30px;overflow:hidden;min-height:620px;box-shadow:var(--shadow)}
+.sticky-visual img{position:absolute;inset:0;filter:saturate(.7)}
+.sticky-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,30,44,.1),rgba(9,30,44,.68))}
+.sticky-caption{position:absolute;z-index:2;left:28px;right:28px;bottom:28px;color:#fff}
+.sticky-caption .cap-kicker{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#d7eaf3;font-weight:850}
+.sticky-caption h3{font-size:34px;line-height:1.05;letter-spacing:-.04em;margin:10px 0 8px}
+.sticky-caption p{font-size:13px;color:#d1dde3;line-height:1.6;margin:0}
+.pain-stack{display:grid;gap:18px}
+.pain-card{border:1px solid var(--line);background:#fff;border-radius:26px;padding:26px}
+.pain-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.pain-head .idx{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#edf4f7;color:var(--blue);font-weight:900;font-size:12px}
+.pain-head h4{font-size:22px;margin:0;letter-spacing:-.025em}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.pair-box{border-radius:18px;padding:16px;min-height:164px}
+.pair-box.pain{background:#f8f9fa}.pair-box.need{background:#eff6f9}
+.pair-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:900;color:#8b989f;margin-bottom:7px}.need .pair-label{color:var(--blue)}
+.pair-box p{font-size:12px;line-height:1.6;color:#647681;margin:0}
+.pair-arr{font-size:22px;color:#a3b0b8}
+
+.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.phase{background:#fff;border:1px solid var(--line);border-radius:28px;padding:26px;position:relative;overflow:hidden;min-height:390px}
+.phase:before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--blue)}
+.phase:nth-child(2):before{background:#7398aa}.phase:nth-child(3):before{background:var(--orange)}
+.phase .time{font-size:10px;font-weight:900;color:#83929a;letter-spacing:.09em}.phase h4{font-size:27px;letter-spacing:-.035em;margin:10px 0}.phase p{font-size:12px;line-height:1.6;color:#70818b}.phase ul{padding-left:18px}.phase li{font-size:12px;line-height:1.6;margin:6px 0;color:#536b78}
+
+.solution-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.solution-nav button{border:1px solid #dbe5ea;background:#fff;color:#5f7480;border-radius:999px;padding:10px 14px;font-size:12px;font-weight:850;cursor:pointer}
+.solution-nav button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.solution-main{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px}
+.solution-feature{background:#102f41;color:#fff;border-radius:30px;padding:30px;display:flex;flex-direction:column;min-height:510px;position:relative;overflow:hidden}
+.solution-feature:before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:-110px;top:-120px;background:radial-gradient(circle,rgba(255,255,255,.12),rgba(255,255,255,0) 70%)}
+.solution-feature .tag{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:#a9d3e7;font-weight:900;position:relative}
+.solution-feature h3{font-size:36px;line-height:1.04;letter-spacing:-.04em;margin:15px 0 12px;position:relative}
+.solution-feature p{font-size:14px;line-height:1.65;color:#c4d3db;position:relative}
+.solution-value{margin-top:auto;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.06);border-radius:18px;padding:17px;position:relative}
+.solution-value small{color:#efb27f;font-weight:900;font-size:10px}.solution-value div{font-size:12px;line-height:1.55;margin-top:6px}
+.solution-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.sol-card{border:1px solid var(--line);background:#fff;border-radius:23px;padding:21px}
+.sol-card h4{font-size:17px;margin:0 0 8px}.sol-card p{font-size:12px;color:#71828c;line-height:1.6;margin:0}
+.page-next{padding:75px 0;background:#102a3a;color:#fff}
+.page-next .row{display:flex;justify-content:space-between;align-items:center;gap:30px}.page-next h3{font-size:36px;letter-spacing:-.04em;margin:0}.page-next p{color:#abc0cb;margin:8px 0 0}
+.backtop{border:1px solid rgba(255,255,255,.2);border-radius:50%;width:56px;height:56px;display:grid;place-items:center}
+
+.reveal{opacity:0;transform:translateY(24px);transition:.75s ease}.reveal.in{opacity:1;transform:none}
+.fade-line{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+
+.mobile-drawer{display:none;position:fixed;inset:var(--navH) 0 0 0;background:#fff;z-index:95;padding:26px}
+.mobile-drawer.open{display:block}
+.mobile-drawer a{display:block;padding:16px 4px;border-bottom:1px solid var(--line);font-size:18px;font-weight:850}
+
+@media(max-width:980px){
+  .shell,.nav-inner{width:min(100% - 34px,1280px)}
+  .navlinks{display:none}.menu-btn{display:block}
+  .grid2,.section-head,.ecosystem,.pain-layout,.solution-main{grid-template-columns:1fr}
+  .chapter,.chapter:nth-child(even){grid-template-columns:1fr}
+  .chapter:nth-child(even) .chapter-copy,.chapter:nth-child(even) .chapter-image{order:initial}
+  .chapter-copy{padding:70px 28px}.chapter-image{min-height:440px}
+  .mini-metrics,.stats-grid{grid-template-columns:repeat(2,1fr)}
+  .story-panels,.roadmap{grid-template-columns:1fr}
+  .sticky-visual{position:relative;top:auto;min-height:480px}
+}
+@media(max-width:620px){
+  :root{--navH:68px}
+  .shell,.nav-inner{width:calc(100% - 28px)}
+  .hero{padding-bottom:58px}.hero h1{font-size:50px}.hero .lede{font-size:16px}
+  .hero-note{display:none}.scroll-cue{display:none}
+  .intro,.section{padding:84px 0}
+  .grid2{gap:24px}
+  .mini-metrics,.stats-grid{grid-template-columns:1fr 1fr}
+  .metric{padding:20px 14px}.metric b{font-size:28px}
+  .chapter{min-height:auto}.chapter-copy{padding:64px 20px}.chapter h3{font-size:43px}.chapter-image{min-height:360px}
+  .detail-hero{min-height:64vh}.detail-hero h1{font-size:48px}
+  .pair{grid-template-columns:1fr}.pair-arr{transform:rotate(90deg);text-align:center}
+  .solution-grid{grid-template-columns:1fr}
+  .footer-row,.page-next .row{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#home"><span class="shb">SHB</span><span class="cross">×</span><span class="vt">VIETRAVEL</span></a>
+    <div class="navlinks">
+      <a href="#home" data-route-link="home">Trang chủ</a>
+      <a href="#understanding" data-route-link="understanding">Hiểu Vietravel</a>
+      <a href="#needs" data-route-link="needs">Điểm đau & nhu cầu</a>
+      <a href="#solutions" data-route-link="solutions">Giải pháp SHB</a>
+      <button class="nav-cta" onclick="go('solutions')">Khám phá đề xuất</button>
+    </div>
+    <button class="menu-btn" id="menuBtn">☰</button>
+  </div>
+</nav>
+<div class="mobile-drawer" id="drawer">
+  <a href="#home" onclick="closeMenu()">Trang chủ</a>
+  <a href="#understanding" onclick="closeMenu()">Hiểu Vietravel</a>
+  <a href="#needs" onclick="closeMenu()">Điểm đau & nhu cầu</a>
+  <a href="#solutions" onclick="closeMenu()">Lộ trình & giải pháp SHB</a>
+</div>
+
+<!-- HOME -->
+<main class="route" id="route-home">
+<section class="hero" id="homeHero">
+  <div class="hero-media">
+    <img src="https://images.pexels.com/photos/4173241/pexels-photo-4173241.jpeg?auto=compress&dpr=1&h=1200&w=2000" alt="Business traveler at an airport">
+  </div>
+  <div class="shell">
+    <div class="hero-content">
+      <div class="eyebrow">Comprehensive Financial Service Plan</div>
+      <h1>Hiểu sâu để<br>đồng hành xa hơn.</h1>
+      <p class="lede">Một đề xuất hợp tác được bắt đầu từ sự am hiểu Vietravel — từ mô hình kinh doanh, hệ sinh thái, điểm đau và nhu cầu — trước khi đi đến lộ trình và các giải pháp SHB phù hợp.</p>
+      <div class="hero-actions">
+        <button class="btn btn-light" onclick="go('understanding')">Bắt đầu hành trình <span>→</span></button>
+        <button class="btn btn-glass" onclick="document.getElementById('homeIntro').scrollIntoView()">Xem tổng quan</button>
+      </div>
+    </div>
+  </div>
+  <div class="hero-note">SHB × Vietravel • Digital Proposal</div>
+  <div class="scroll-cue"></div>
+</section>
+
+<section class="intro" id="homeIntro">
+  <div class="shell">
+    <div class="grid2 reveal">
+      <div>
+        <div class="kicker">Một cách tiếp cận khác</div>
+        <h2>Không bắt đầu bằng sản phẩm.</h2>
+      </div>
+      <div class="intro-copy">
+        <strong>SHB bắt đầu bằng việc hiểu Vietravel.</strong> Trong bối cảnh du lịch ngày càng số hóa, cá nhân hóa và vận hành theo mô hình hệ sinh thái, Vietravel đang mở rộng OTA, MICE, nền tảng dữ liệu khách hàng và mô hình quản trị tập trung. Vì vậy, nhu cầu hợp tác cũng vượt ra ngoài các sản phẩm tài chính truyền thống.
+      </div>
+    </div>
+    <div class="mini-metrics reveal">
+      <div class="metric"><b>7.200 tỷ</b><span>Doanh thu 2025</span></div>
+      <div class="metric"><b>1.500</b><span>CBNV</span></div>
+      <div class="metric"><b>45%</b><span>GIT • Khách đoàn</span></div>
+      <div class="metric"><b>28%</b><span>Kênh bán Online</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter-wrap">
+  <article class="chapter">
+    <div class="chapter-copy reveal">
+      <div class="chapter-num">01.</div>
+      <h3>Hiểu<br>Vietravel</h3>
+      <p>Từ bối cảnh ngành, định hướng chuyển đổi số, cơ cấu kinh doanh đến vị trí của Vietravel trong chuỗi giá trị du lịch.</p>
+      <a href="#understanding" class="text-link"><span>Khám phá bức tranh tổng quan</span><span class="arr">→</span></a>
+    </div>
+    <div class="chapter-image"><img src="https://images.pexels.com/photos/17697869/pexels-photo-17697869.jpeg?cs=srgb&fm=jpg" alt="Airport business traveler"></div>
+  </article>
+
+  <article class="chapter">
+    <div class="chapter-copy reveal">
+      <div class="chapter-num">02.</div>
+      <h3>Điểm đau<br>& nhu cầu</h3>
+      <p>Tăng trưởng, dòng tiền, vận hành và chuyển đổi số không phải là các bài toán tách rời — mỗi điểm đau đều dẫn tới một nhu cầu kinh doanh cụ thể.</p>
+      <a href="#needs" class="text-link"><span>Khám phá các điểm nghẽn</span><span class="arr">→</span></a>
+    </div>
+    <div class="chapter-image"><img src="https://images.pexels.com/photos/36733322/pexels-photo-36733322/free-photo-of-business-team-meeting-in-modern-office.jpeg?auto=compress&dpr=1&h=1000&w=1600" alt="Business meeting"></div>
+  </article>
+
+  <article class="chapter">
+    <div class="chapter-copy reveal">
+      <div class="chapter-num">03.</div>
+      <h3>Lộ trình<br>& giải pháp SHB</h3>
+      <p>Từ Quick Win đến kết nối sâu hệ sinh thái: các giải pháp được tổ chức theo nhu cầu, giá trị kỳ vọng và giai đoạn triển khai thay vì theo danh mục sản phẩm.</p>
+      <a href="#solutions" class="text-link"><span>Khám phá đề xuất SHB</span><span class="arr">→</span></a>
+    </div>
+    <div class="chapter-image"><img src="https://images.pexels.com/photos/4342126/pexels-photo-4342126.jpeg?auto=compress&dpr=1&h=1000&w=1600" alt="Business partnership"></div>
+  </article>
+</section>
+
+<section class="closing">
+  <div class="shell reveal">
+    <div class="kicker">SHB × Vietravel</div>
+    <h2>Từ am hiểu khách hàng đến một mô hình hợp tác có khả năng mở rộng.</h2>
+    <p>Mục tiêu cuối cùng không chỉ là cung cấp thêm dịch vụ ngân hàng, mà là cùng Vietravel mở rộng thị trường, tối ưu quản trị và kết nối giá trị cho toàn bộ hệ sinh thái.</p>
+    <button class="btn" style="background:var(--blue);color:#fff;margin-top:10px" onclick="go('solutions')">Xem lộ trình hợp tác →</button>
+  </div>
+</section>
+</main>
+
+<!-- UNDERSTANDING -->
+<main class="route" id="route-understanding">
+<section class="detail-hero">
+  <div class="bg"><img src="https://images.pexels.com/photos/17697869/pexels-photo-17697869.jpeg?cs=srgb&fm=jpg" alt=""></div>
+  <div class="shell">
+    <div class="crumb">01 • Hiểu Vietravel</div>
+    <h1>Một doanh nghiệp.<br>Một hệ sinh thái.<br>Nhiều động lực tăng trưởng.</h1>
+    <p>SHB tiếp cận Vietravel như một Anchor Enterprise — trung tâm kết nối khách hàng, đối tác, nhà cung cấp và các đơn vị dịch vụ trong hệ sinh thái du lịch.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="section-head reveal">
+      <div><div class="kicker">Bối cảnh & định hướng</div><h2>Du lịch đang thay đổi cách tạo ra giá trị.</h2></div>
+      <p>Hành vi khách hàng chuyển mạnh sang trải nghiệm cá nhân hóa và nền tảng số trong toàn bộ hành trình. Vietravel đồng thời đẩy mạnh OTA, MICE, CDP/CRM, quản trị tập trung và hợp tác hệ sinh thái.</p>
+    </div>
+    <div class="story-panels">
+      <div class="story-panel reveal"><div class="n">01</div><h4>Digital journey</h4><p>Tìm kiếm, đặt dịch vụ, thanh toán và chăm sóc sau chuyến đi ngày càng dịch chuyển lên nền tảng số.</p></div>
+      <div class="story-panel reveal"><div class="n">02</div><h4>MICE & giá trị gia tăng</h4><p>Vietravel tập trung vào MICE và các sản phẩm có giá trị gia tăng cao, tạo nhu cầu mới về thanh toán, tài trợ và quản trị.</p></div>
+      <div class="story-panel reveal"><div class="n">03</div><h4>Ecosystem mindset</h4><p>Du lịch, tài chính, bảo hiểm, y tế và thương mại có xu hướng kết nối thành những trải nghiệm dịch vụ tích hợp.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section gray">
+  <div class="shell">
+    <div class="section-head reveal">
+      <div><div class="kicker">Vietravel at a glance</div><h2>Quy mô lớn, cấu trúc đa chiều.</h2></div>
+      <p>Một vài dữ liệu quan trọng giúp người xem nhanh chóng hiểu quy mô tổ chức và cấu trúc doanh thu trước khi đi vào các bài toán vận hành sâu hơn.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card reveal"><b>7.200 tỷ</b><span>Doanh thu 2025</span><p>Quy mô tài chính lớn, phát sinh nhiều luồng thu - chi.</p></div>
+      <div class="stat-card reveal"><b>1.500</b><span>Cán bộ nhân viên</span><p>Nền tảng cho payroll và hệ sinh thái phúc lợi.</p></div>
+      <div class="stat-card reveal"><b>45%</b><span>GIT • Khách đoàn</span><p>Phân khúc quan trọng cho MICE và khách hàng doanh nghiệp.</p></div>
+      <div class="stat-card reveal"><b>37%</b><span>FIT • Khách lẻ</span><p>Tiềm năng bán chéo và tăng vòng đời khách hàng.</p></div>
+      <div class="stat-card reveal"><b>70–80%</b><span>Tour outbound</span><p>Tỷ trọng lớn trong cơ cấu doanh thu theo sản phẩm.</p></div>
+      <div class="stat-card reveal"><b>&gt;90%</b><span>Khách nội địa</span><p>Thị trường trong nước là nguồn cầu chủ đạo.</p></div>
+      <div class="stat-card reveal"><b>28%</b><span>Online</span><p>Dư địa mở rộng digital journey và tích hợp thanh toán.</p></div>
+      <div class="stat-card reveal"><b>72%</b><span>Bán trực tiếp</span><p>Kênh trực tiếp vẫn chiếm tỷ trọng lớn.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="section-head reveal">
+      <div><div class="kicker">The ecosystem</div><h2>Giá trị không chỉ nằm ở Vietravel.</h2></div>
+      <p>Giá trị SHB có thể tạo ra còn nằm ở toàn bộ chuỗi: nhà cung cấp, chi nhánh, đại lý, khách hàng MICE, khách cá nhân, CBNV, hướng dẫn viên và cộng tác viên.</p>
+    </div>
+    <div class="ecosystem">
+      <div class="eco-map reveal">
+        <div class="eco-center"><div><b>VIETRAVEL</b><small>Anchor Enterprise<br>Core ecosystem</small></div></div>
+        <div class="eco-node e1">Hãng hàng không</div>
+        <div class="eco-node e2">Khách sạn</div>
+        <div class="eco-node e3">Nhà cung cấp</div>
+        <div class="eco-node e4">Đại lý & điểm bán</div>
+        <div class="eco-node e5">MICE</div>
+        <div class="eco-node e6">Khách cá nhân</div>
+        <div class="eco-node e7">Chi nhánh & CTTV</div>
+      </div>
+      <div class="eco-side">
+        <div class="eco-card reveal"><b>Core Enterprise</b><p>Quản trị dòng tiền, thanh toán, tài trợ, số hóa vận hành và quản trị tài chính tập trung.</p></div>
+        <div class="eco-card reveal"><b>Upstream</b><p>Hãng hàng không, khách sạn, nhà hàng, vận chuyển và các nhà cung cấp dịch vụ cần vốn, thanh toán và mở rộng nguồn khách.</p></div>
+        <div class="eco-card reveal"><b>Downstream</b><p>Đại lý, khách MICE và khách cá nhân cần giải pháp thanh toán linh hoạt, quản lý chi tiêu và tài trợ phù hợp.</p></div>
+        <div class="eco-card reveal"><b>Internal ecosystem</b><p>CBNV, hướng dẫn viên và cộng tác viên có nhu cầu về tài khoản, tạm ứng, thanh toán, tín dụng và phúc lợi.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-next">
+  <div class="shell row">
+    <div><small style="color:#89a7b7;font-weight:850">TIẾP THEO</small><h3>Điểm đau & nhu cầu</h3><p>Từ bức tranh tổng quan đến những điểm nghẽn cần được tháo gỡ.</p></div>
+    <a class="backtop" href="#needs">→</a>
+  </div>
+</section>
+</main>
+
+<!-- NEEDS -->
+<main class="route" id="route-needs">
+<section class="detail-hero">
+  <div class="bg"><img src="https://images.pexels.com/photos/36733322/pexels-photo-36733322/free-photo-of-business-team-meeting-in-modern-office.jpeg?auto=compress&dpr=1&h=1000&w=1600" alt=""></div>
+  <div class="shell">
+    <div class="crumb">02 • Điểm đau & nhu cầu</div>
+    <h1>Khi quy mô tăng lên,<br>độ phức tạp cũng tăng theo.</h1>
+    <p>Mỗi điểm đau được ghép trực tiếp với một nhu cầu kinh doanh để tạo mạch logic rõ ràng trước khi chuyển sang đề xuất giải pháp SHB.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="pain-layout">
+      <div class="sticky-visual">
+        <img src="https://images.pexels.com/photos/36733322/pexels-photo-36733322/free-photo-of-business-team-meeting-in-modern-office.jpeg?auto=compress&dpr=1&h=1000&w=1600" alt="">
+        <div class="sticky-caption">
+          <div class="cap-kicker">Customer understanding</div>
+          <h3>Vấn đề → Nhu cầu</h3>
+          <p>Thay vì mô tả pain point như một danh sách, phần này cho người xem thấy rõ “vì sao” một giải pháp trở nên cần thiết.</p>
+        </div>
+      </div>
+      <div class="pain-stack">
+        <div class="pain-card reveal">
+          <div class="pain-head"><div class="idx">01</div><h4>Tăng trưởng doanh thu</h4></div>
+          <div class="pair">
+            <div class="pair-box pain"><div class="pair-label">Pain point</div><p>Phụ thuộc nhiều vào kênh bán truyền thống và OTA; CAC ngày càng tăng; tỷ lệ khách quay lại chưa cao; nguồn khách từ hệ sinh thái đối tác chưa được khai thác bài bản.</p></div>
+            <div class="pair-arr">→</div>
+            <div class="pair-box need"><div class="pair-label">Business need</div><p>Mở rộng tệp khách hàng mới, đa dạng hóa kênh bán, gia tăng khách quay lại và phát triển các chương trình Co-marketing/Cross-selling.</p></div>
+          </div>
+        </div>
+
+        <div class="pain-card reveal">
+          <div class="pain-head"><div class="idx">02</div><h4>Dòng tiền & vốn lưu động</h4></div>
+          <div class="pair">
+            <div class="pair-box pain"><div class="pair-label">Pain point</div><p>Doanh thu mang tính mùa vụ, chu kỳ thanh toán với nhiều đối tác khác nhau và dòng tiền phân tán giữa chi nhánh, công ty thành viên, đại lý và kênh bán.</p></div>
+            <div class="pair-arr">→</div>
+            <div class="pair-box need"><div class="pair-label">Business need</div><p>Quản trị dòng tiền tập trung, cash forecast, tối ưu thanh khoản, quy trình thanh toán và khả năng điều phối vốn nội bộ.</p></div>
+          </div>
+        </div>
+
+        <div class="pain-card reveal">
+          <div class="pain-head"><div class="idx">03</div><h4>Vận hành & đối soát</h4></div>
+          <div class="pair">
+            <div class="pair-box pain"><div class="pair-label">Pain point</div><p>Khối lượng giao dịch thu - chi lớn, đối soát doanh thu/hoa hồng giữa nhiều bên còn phức tạp và dữ liệu phân tán trên nhiều hệ thống.</p></div>
+            <div class="pair-arr">→</div>
+            <div class="pair-box need"><div class="pair-label">Business need</div><p>Tự động hóa thu - chi, rút ngắn thời gian đối soát, nâng độ chính xác và chuẩn hóa dữ liệu tập trung.</p></div>
+          </div>
+        </div>
+
+        <div class="pain-card reveal">
+          <div class="pain-head"><div class="idx">04</div><h4>Chuyển đổi số</h4></div>
+          <div class="pair">
+            <div class="pair-box pain"><div class="pair-label">Pain point</div><p>Website, App, ERP, CRM, hệ thống kế toán và nền tảng thanh toán chưa kết nối xuyên suốt; trải nghiệm thanh toán chưa đồng nhất.</p></div>
+            <div class="pair-arr">→</div>
+            <div class="pair-box need"><div class="pair-label">Business need</div><p>Tích hợp hệ thống, hình thành nền tảng dữ liệu thống nhất và phát triển trải nghiệm thanh toán/vận hành số.</p></div>
+          </div>
+        </div>
+
+        <div class="pain-card reveal">
+          <div class="pain-head"><div class="idx">05</div><h4>Chi nhánh & công ty thành viên</h4></div>
+          <div class="pair">
+            <div class="pair-box pain"><div class="pair-label">Pain point</div><p>Đơn vị sử dụng ngân hàng và quy trình giao dịch khác nhau; quan hệ ngân hàng phân tán; thanh toán xuyên biên giới làm tăng chi phí và thời gian.</p></div>
+            <div class="pair-arr">→</div>
+            <div class="pair-box need"><div class="pair-label">Business need</div><p>Chuẩn hóa mô hình giao dịch, quản trị dòng tiền tập trung, thanh toán quốc tế hiệu quả và quản lý ngoại tệ xuyên biên giới.</p></div>
+          </div>
+        </div>
+
+        <div class="pain-card reveal">
+          <div class="pain-head"><div class="idx">06</div><h4>Upstream & Downstream</h4></div>
+          <div class="pair">
+            <div class="pair-box pain"><div class="pair-label">Pain point</div><p>NCC chịu áp lực mùa vụ/vốn; khách MICE cần kiểm soát ngân sách; khách cá nhân gặp rào cản chi trả; HDV/CTV phải ứng chi và dùng nhiều tiền mặt.</p></div>
+            <div class="pair-arr">→</div>
+            <div class="pair-box need"><div class="pair-label">Business need</div><p>Vốn lưu động, tài trợ hợp đồng, thanh toán linh hoạt, thu hộ/đối soát, công cụ quản lý chi tiêu và các gói tài chính theo từng nhóm đối tượng.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-next">
+  <div class="shell row">
+    <div><small style="color:#89a7b7;font-weight:850">TIẾP THEO</small><h3>Lộ trình & giải pháp SHB</h3><p>Biến nhu cầu thành một roadmap có thứ tự ưu tiên và khả năng mở rộng.</p></div>
+    <a class="backtop" href="#solutions">→</a>
+  </div>
+</section>
+</main>
+
+<!-- SOLUTIONS -->
+<main class="route" id="route-solutions">
+<section class="detail-hero">
+  <div class="bg"><img src="https://images.pexels.com/photos/4342126/pexels-photo-4342126.jpeg?auto=compress&dpr=1&h=1000&w=1600" alt=""></div>
+  <div class="shell">
+    <div class="crumb">03 • Lộ trình & giải pháp SHB</div>
+    <h1>Từ nhu cầu đến một lộ trình hợp tác toàn diện.</h1>
+    <p>Nguyên tắc đề xuất: tạo giá trị kinh doanh trước, mở rộng giá trị tài chính sau và từng bước phát triển thành mô hình hợp tác chiến lược lâu dài.</p>
+  </div>
+</section>
+
+<section class="section gray">
+  <div class="shell">
+    <div class="section-head reveal">
+      <div><div class="kicker">Roadmap</div><h2>Ba lớp giá trị. Một hành trình hợp tác.</h2></div>
+      <p>Lộ trình đi từ các cơ hội có thể tạo doanh thu ngay, sang nâng cao năng lực tài chính & vận hành, rồi mở rộng thành hệ sinh thái giải pháp cho toàn chuỗi giá trị.</p>
+    </div>
+    <div class="roadmap">
+      <div class="phase reveal">
+        <div class="time">GIAI ĐOẠN 1 • 0–3 THÁNG</div><h4>Quick Win</h4>
+        <p>Ưu tiên các tệp khách hàng và nghiệp vụ có thể tiếp cận, triển khai nhanh, tạo kết quả kinh doanh thực tế.</p>
+        <ul><li>Ký MOU & thống nhất KPI</li><li>Hoàn tất chi lương CBNV Vietravel</li><li>Tour cho CBNV SHB</li><li>Khai thác tour đoàn/MICE từ KHDN</li><li>Thanh toán/trả góp tour</li><li>Rà soát FX/TTQT</li></ul>
+      </div>
+      <div class="phase reveal">
+        <div class="time">GIAI ĐOẠN 2 • 3–12 THÁNG</div><h4>Build the Ecosystem</h4>
+        <p>Chuyển từ chương trình bán hàng đơn lẻ sang mô hình tích hợp khách hàng, dòng tiền và các thành phần trong hệ sinh thái.</p>
+        <ul><li>Tích hợp sản phẩm Vietravel trên kênh số SHB</li><li>Gói tài chính – du lịch / MICE</li><li>Thu hộ & đối soát tự động</li><li>Quản lý tài khoản tập trung</li><li>Thí điểm tài trợ nhà cung cấp</li><li>Gói tài chính cho CBNV & HDV</li></ul>
+      </div>
+      <div class="phase reveal">
+        <div class="time">GIAI ĐOẠN 3 • 12–36 THÁNG</div><h4>Connected Ecosystem</h4>
+        <p>Liên kết sâu trên nền tảng công nghệ, dữ liệu và quy mô giao dịch đủ lớn, hướng tới mô hình hợp tác lâu dài.</p>
+        <ul><li>Loyalty SHB – Vietravel</li><li>Embedded Finance</li><li>Tài chính NCC quy mô lớn</li><li>Khai thác dữ liệu khi có sự đồng ý và tuân thủ pháp luật</li><li>Thanh toán đa tiền tệ</li><li>Nền tảng quản lý tài chính cho MICE</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="section-head reveal">
+      <div><div class="kicker">Solution architecture</div><h2>Giải pháp theo nhu cầu, không theo catalogue.</h2></div>
+      <p>Mỗi trụ cột thể hiện một nhu cầu trọng tâm, hành động SHB có thể triển khai và giá trị kỳ vọng đối với Vietravel hoặc các thành phần trong hệ sinh thái.</p>
+    </div>
+    <div class="solution-nav">
+      <button class="active" data-sol="growth">Tăng trưởng doanh thu</button>
+      <button data-sol="cash">Quản trị dòng tiền</button>
+      <button data-sol="ops">Thanh toán & vận hành</button>
+      <button data-sol="finance">Tài trợ</button>
+      <button data-sol="ecosystem">Hệ sinh thái</button>
+    </div>
+    <div class="solution-main">
+      <aside class="solution-feature">
+        <div class="tag" id="solTag">SOLUTION PILLAR 01</div>
+        <h3 id="solTitle">Đồng kiến tạo tăng trưởng</h3>
+        <p id="solDesc">Tận dụng tệp khách hàng, thương hiệu và kênh phân phối của hai bên để tạo doanh thu mới, đặc biệt ở MICE, khách đoàn và khách hàng hiện hữu.</p>
+        <div class="solution-value"><small>GIÁ TRỊ KỲ VỌNG</small><div id="solValue">Mở rộng tệp khách hàng, tăng doanh thu, giảm chi phí tiếp cận và gia tăng tỷ lệ khách quay lại.</div></div>
+      </aside>
+      <div class="solution-grid" id="solGrid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section warm">
+  <div class="shell">
+    <div class="section-head reveal">
+      <div><div class="kicker">Ecosystem solutions</div><h2>Một giải pháp khác nhau cho từng mắt xích.</h2></div>
+      <p>Nhà cung cấp, đại lý, khách MICE, khách cá nhân, CBNV và hướng dẫn viên có những bài toán tài chính khác nhau; giải pháp SHB vì vậy cũng được “may đo” theo từng nhóm.</p>
+    </div>
+    <div class="story-panels">
+      <div class="story-panel reveal"><div class="n">UPSTREAM</div><h4>Nhà cung cấp</h4><p>Working Capital, SCF, tài trợ đơn hàng/hóa đơn, Virtual Account, Payment Gateway, thu hộ, đối soát và dashboard.</p></div>
+      <div class="story-panel reveal"><div class="n">DOWNSTREAM</div><h4>Đại lý & MICE</h4><p>Merchant Finance, QR/POS, Corporate Card, bảo lãnh, tài trợ hợp đồng, tài trợ khoản phải thu và Virtual Account.</p></div>
+      <div class="story-panel reveal"><div class="n">PEOPLE</div><h4>KHCN • CBNV • HDV</h4><p>Trả góp, thẻ, QR, bảo hiểm du lịch, payroll, tài khoản, tạm ứng, thẻ ghi nợ và khoản vay quy mô nhỏ.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="shell reveal">
+    <div class="kicker">The partnership story</div>
+    <h2>Hiểu Vietravel → hiểu nhu cầu → thiết kế giải pháp → cùng mở rộng hệ sinh thái.</h2>
+    <p>Đó là logic xuyên suốt của bản chào số hóa này: SHB xuất hiện như một đối tác tư vấn và đồng kiến tạo, thay vì chỉ là nơi cung cấp danh mục sản phẩm.</p>
+    <button class="btn" style="background:var(--blue);color:#fff;margin-top:10px" onclick="go('home')">Về trang chủ →</button>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer-row">
+    <div class="brand"><span class="shb" style="color:#a8d0e3">SHB</span><span class="cross">×</span><span class="vt">VIETRAVEL</span></div>
+    <small>Digital Proposal Prototype • Demo imagery via Pexels<br>Thiết kế tham khảo tinh thần trải nghiệm của VPBank Private Banking, không sao chép giao diện 1:1.</small>
+  </div>
+</footer>
+
+<script>
+const routes=['home','understanding','needs','solutions'];
+
+function currentRoute(){
+  const r=(location.hash||'#home').slice(1).split('?')[0];
+  return routes.includes(r)?r:'home';
+}
+function go(r){location.hash=r}
+function closeMenu(){document.getElementById('drawer').classList.remove('open')}
+function renderRoute(){
+  const r=currentRoute();
+  document.querySelectorAll('.route').forEach(el=>el.classList.remove('active'));
+  document.getElementById('route-'+r).classList.add('active');
+  document.querySelectorAll('[data-route-link]').forEach(a=>a.classList.toggle('active',a.dataset.routeLink===r));
+  closeMenu();
+  window.scrollTo({top:0,behavior:'instant'});
+  setTimeout(initReveal,60);
+}
+window.addEventListener('hashchange',renderRoute);
+
+document.getElementById('menuBtn').addEventListener('click',()=>{
+  document.getElementById('drawer').classList.toggle('open');
+});
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',scrollY>15);
+  const hero=document.querySelector('#route-home.active #homeHero .hero-media img');
+  if(hero){
+    const y=Math.min(scrollY,650);
+    hero.style.transform=`scale(${1.03 + y*0.000045}) translateY(${y*0.035}px)`;
+  }
+});
+
+let io;
+function initReveal(){
+  if(io) io.disconnect();
+  io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+  },{threshold:.12});
+  document.querySelectorAll('.route.active .reveal').forEach(el=>{
+    if(el.getBoundingClientRect().top < innerHeight*0.92) el.classList.add('in');
+    io.observe(el);
+  });
+}
+const solutions={
+ growth:{
+   tag:'SOLUTION PILLAR 01',title:'Đồng kiến tạo tăng trưởng',
+   desc:'Tận dụng tệp khách hàng, thương hiệu và kênh phân phối của hai bên để tạo doanh thu mới, đặc biệt ở MICE, khách đoàn và khách hàng hiện hữu.',
+   value:'Mở rộng tệp khách hàng, tăng doanh thu, giảm chi phí tiếp cận và gia tăng tỷ lệ khách quay lại.',
+   cards:[
+    ['Khai thác chéo KHDN','RM SHB và Vietravel cùng xây dựng danh sách khách hàng mục tiêu, ưu tiên MICE, hội nghị, công tác và team building.'],
+    ['Khai thác KHCN','Triển khai ưu đãi du lịch cho CBNV SHB, khách hàng cá nhân và doanh nghiệp trả lương qua SHB.'],
+    ['Co-brand & Loyalty','Xây dựng chương trình đồng thương hiệu, tích điểm/quy đổi điểm và ưu đãi liên kết giữa hai hệ sinh thái.'],
+    ['Co-Marketing','Truyền thông chung trên website, app, email, fanpage và hệ thống chi nhánh của hai bên.']
+   ]
+ },
+ cash:{
+   tag:'SOLUTION PILLAR 02',title:'Quản trị dòng tiền tập trung',
+   desc:'Giúp Vietravel nhìn thấy, dự báo và điều phối dòng tiền trên toàn hệ thống thay vì quản lý rời rạc theo từng đơn vị.',
+   value:'Minh bạch dòng tiền, chủ động thanh khoản và tối ưu hiệu quả sử dụng vốn.',
+   cards:[
+    ['Cash Management Platform','Quản lý tài khoản tập trung giữa các đơn vị trong hệ thống Vietravel.'],
+    ['Cash Forecast','Thiết lập dự báo dòng tiền theo ngày/tuần/tháng.'],
+    ['Dashboard dòng tiền','Cung cấp góc nhìn đa chiều phục vụ điều hành và ra quyết định.'],
+    ['Virtual Account','Định danh dòng tiền theo đối tác, tour, booking hoặc hợp đồng để đối soát thuận tiện.']
+   ]
+ },
+ ops:{
+   tag:'SOLUTION PILLAR 03',title:'Thanh toán & vận hành số',
+   desc:'Chuẩn hóa quy trình thu - chi, phê duyệt, thanh toán và đối soát thông qua nền tảng số và kết nối hệ thống.',
+   value:'Rút ngắn thời gian xử lý, giảm thao tác thủ công, hạn chế sai sót và nâng trải nghiệm vận hành.',
+   cards:[
+    ['eBank doanh nghiệp','Quản lý tài khoản, phân quyền và phê duyệt giao dịch tập trung.'],
+    ['API / H2H','Kết nối ERP/Kế toán để tự động hóa thanh toán và dữ liệu.'],
+    ['Thu hộ & chi hộ','QR/API, thanh toán theo lô và các giải pháp collection phù hợp.'],
+    ['Đối soát tự động','Đồng bộ giao dịch, chứng từ và dữ liệu kế toán để giảm nguồn lực xử lý thủ công.']
+   ]
+ },
+ finance:{
+   tag:'SOLUTION PILLAR 04',title:'Tài trợ & quản lý tài chính',
+   desc:'Thiết kế nguồn vốn bám theo mùa vụ, hợp đồng và dòng tiền thực tế của Vietravel cùng các đối tác trong hệ sinh thái.',
+   value:'Tăng khả năng tiếp cận vốn, tối ưu chi phí tài chính và hỗ trợ mở rộng hoạt động kinh doanh.',
+   cards:[
+    ['Vốn lưu động','Tài trợ theo mùa vụ và chu kỳ kinh doanh du lịch.'],
+    ['Supply Chain Finance','Tài trợ dựa trên hợp đồng, đơn đặt dịch vụ, hóa đơn và xác nhận công nợ.'],
+    ['Bảo lãnh','Bảo lãnh thực hiện hợp đồng, dự thầu và thanh toán theo nhu cầu.'],
+    ['Tài trợ khoản phải thu','Ứng vốn dựa trên hợp đồng MICE, tour đoàn và khách hàng doanh nghiệp.']
+   ]
+ },
+ ecosystem:{
+   tag:'SOLUTION PILLAR 05',title:'Kết nối tài chính toàn hệ sinh thái',
+   desc:'Mở rộng giải pháp từ doanh nghiệp trung tâm sang upstream và downstream để hình thành hệ sinh thái tài chính hai chiều.',
+   value:'Gia tăng độ gắn kết đối tác, giữ dòng tiền trong hệ sinh thái và tạo thêm nguồn doanh thu mới.',
+   cards:[
+    ['Nhà cung cấp','SCF, Working Capital, Virtual Account, Payment Gateway, thu hộ và dashboard.'],
+    ['Đại lý & điểm bán','Working Capital, Merchant Finance, QR, POS/mPOS/SoftPOS.'],
+    ['Khách hàng MICE','Corporate Card, bảo lãnh, tài trợ hợp đồng, khoản phải thu và Virtual Account.'],
+    ['CBNV & HDV','Payroll, tài khoản, thẻ, tạm ứng, khoản vay nhỏ và bảo hiểm.']
+   ]
+ }
+};
+function showSolution(k){
+  const d=solutions[k];
+  document.getElementById('solTag').textContent=d.tag;
+  document.getElementById('solTitle').textContent=d.title;
+  document.getElementById('solDesc').textContent=d.desc;
+  document.getElementById('solValue').textContent=d.value;
+  document.getElementById('solGrid').innerHTML=d.cards.map(c=>`<div class="sol-card"><h4>${c[0]}</h4><p>${c[1]}</p></div>`).join('');
+  document.querySelectorAll('[data-sol]').forEach(b=>b.classList.toggle('active',b.dataset.sol===k));
+}
+document.querySelectorAll('[data-sol]').forEach(b=>b.addEventListener('click',()=>showSolution(b.dataset.sol)));
+showSolution('growth');
+renderRoute();
+</script>
+</body>
+</html>
